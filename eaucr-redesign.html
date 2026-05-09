@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Entente Amicale Union Colombophile Rouennaise – Association colombophile de Rouen et de sa région. Concours, articles, enchères et communauté de passionnés.">
+<title>E.A.U.C.R – Entente Amicale Union Colombophile Rouennaise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:      #1a1a2e;
+    --forest:   #2d4a3e;
+    --sage:     #5a7a6a;
+    --cream:    #f5f0e8;
+    --parchment:#ede6d6;
+    --gold:     #c9a84c;
+    --sky:      #8fb8c4;
+    --white:    #ffffff;
+    --text:     #3a3a4a;
+    --muted:    #7a7a8a;
+    --radius:   12px;
+    --gap:      clamp(1.5rem, 4vw, 3rem);
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── SKIP LINK ─── */
+  .skip-link {
+    position: absolute; top: -9999px; left: 1rem;
+    background: var(--forest); color: #fff;
+    padding: .5rem 1rem; border-radius: 4px; z-index: 9999;
+    font-size: .9rem;
+  }
+  .skip-link:focus { top: 1rem; }
+
+  /* ─── TOPBAR ─── */
+  .topbar {
+    background: var(--forest);
+    color: rgba(255,255,255,.75);
+    font-size: .8rem;
+    padding: .45rem var(--gap);
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem;
+  }
+  .topbar a { color: var(--sky); text-decoration: none; }
+  .topbar a:hover { color: #fff; }
+  .topbar-right { display: flex; gap: 1.2rem; align-items: center; }
+
+  /* Facebook icon */
+  .fb-link { display: flex; align-items: center; gap: .4rem; }
+  .fb-link svg { width: 16px; height: 16px; fill: var(--sky); }
+  .fb-link:hover svg { fill: #fff; }
+
+  /* ─── HEADER / NAV ─── */
+  header {
+    background: var(--white);
+    border-bottom: 3px solid var(--gold);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,.08);
+  }
+
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 var(--gap);
+    display: flex; align-items: center; gap: 2rem;
+    min-height: 80px;
+  }
+
+  .logo-wrap { display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
+  .logo-wrap img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+  .logo-text { line-height: 1.2; }
+  .logo-text strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 900;
+    color: var(--forest);
+    letter-spacing: .02em;
+  }
+  .logo-text span { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+  nav { margin-left: auto; }
+  .nav-list { list-style: none; display: flex; gap: .2rem; align-items: center; }
+  .nav-list a {
+    display: block; padding: .5rem .85rem;
+    font-size: .88rem; font-weight: 600; letter-spacing: .03em;
+    color: var(--ink); text-decoration: none; border-radius: 6px;
+    transition: background .2s, color .2s;
+    font-family: 'Source Serif 4', serif;
+  }
+  .nav-list a:hover,
+  .nav-list a[aria-current="page"] { background: var(--forest); color: #fff; }
+  .nav-list .nav-cta a {
+    background: var(--gold); color: var(--ink); font-weight: 700;
+  }
+  .nav-list .nav-cta a:hover { background: var(--forest); color: #fff; }
+
+  /* Mobile nav toggle */
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: .5rem; }
+  .nav-toggle svg { width: 26px; height: 26px; fill: var(--ink); display: block; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--forest);
+    min-height: 520px;
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+    text-align: center; padding: 5rem var(--gap);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image:
+      url('https://eaucr.fr/wp-content/uploads/2026/02/dove-2680487_1920-1024x683.jpg');
+    background-size: cover; background-position: center;
+    filter: brightness(.35) saturate(.6);
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 780px; }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--gold); color: var(--ink);
+    font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    padding: .3rem .9rem; border-radius: 100px; margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 900; color: #fff; line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--gold); }
+
+  .hero p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(255,255,255,.82);
+    max-width: 560px; margin: 0 auto 2.2rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-block; padding: .75rem 2rem;
+    border-radius: 100px; font-weight: 700; font-size: .95rem;
+    text-decoration: none; transition: all .25s; letter-spacing: .03em;
+    font-family: 'Source Serif 4', serif;
+  }
+  .btn-primary { background: var(--gold); color: var(--ink); }
+  .btn-primary:hover { background: #e0bc60; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201,168,76,.4); }
+  .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.5); }
+  .btn-outline:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+
+  /* ─── FEATHER DIVIDER ─── */
+  .divider-feather {
+    text-align: center; padding: 3rem 0 1rem;
+    color: var(--sage); font-size: 1.8rem; opacity: .5;
+    line-height: 1;
+  }
+
+  /* ─── SECTION WRAPPER ─── */
+  .section { padding: clamp(3rem, 6vw, 5rem) var(--gap); }
+  .container { max-width: 1160px; margin: 0 auto; }
+
+  .section-label {
+    display: flex; align-items: center; gap: .8rem;
+    font-size: .75rem; text-transform: uppercase; letter-spacing: .14em;
+    font-weight: 700; color: var(--sage); margin-bottom: .8rem;
+  }
+  .section-label::before,
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--sage); opacity: .3; }
+  .section-label::before { max-width: 40px; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 900; color: var(--forest);
+    line-height: 1.2; margin-bottom: 1.2rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-lead { font-size: 1.08rem; color: var(--muted); max-width: 580px; line-height: 1.8; }
+
+  /* ─── ABOUT SPLIT ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .about-img-wrap { position: relative; }
+  .about-img-wrap img {
+    width: 100%; border-radius: var(--radius);
+    aspect-ratio: 4/3; object-fit: cover;
+    box-shadow: 0 20px 50px rgba(0,0,0,.15);
+  }
+  .about-img-badge {
+    position: absolute; bottom: 1.5rem; right: -1.5rem;
+    background: var(--forest); color: #fff;
+    padding: 1rem 1.4rem; border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    text-align: center; min-width: 120px;
+  }
+  .about-img-badge strong { display: block; font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); }
+  .about-img-badge span { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
+
+  .about-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .feature-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 1.2rem;
+    background: var(--white); border-radius: var(--radius);
+    border-left: 3px solid var(--gold);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .feature-item:hover { transform: translateX(4px); box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+  .feature-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: .1rem; }
+  .feature-text strong { display: block; color: var(--forest); font-weight: 700; margin-bottom: .2rem; }
+  .feature-text p { font-size: .9rem; color: var(--muted); line-height: 1.5; }
+
+  /* ─── WHAT'S ON SITE: CARDS ─── */
+  .sections-bg { background: var(--forest); }
+  .sections-bg .section-title,
+  .sections-bg .section-label { color: #fff; }
+  .sections-bg .section-label { color: var(--gold); }
+  .sections-bg .section-label::before,
+  .sections-bg .section-label::after { background: rgba(255,255,255,.3); }
+  .sections-bg .section-lead { color: rgba(255,255,255,.7); }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem; margin-top: 2.5rem;
+  }
+
+  .card-link { text-decoration: none; }
+  .site-card {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--radius); padding: 1.6rem 1.2rem;
+    transition: all .25s; cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .site-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--gold) 0%, transparent 60%);
+    opacity: 0; transition: opacity .3s;
+  }
+  .site-card:hover { background: rgba(255,255,255,.14); transform: translateY(-4px); border-color: var(--gold); }
+  .site-card:hover::before { opacity: .1; }
+  .card-emoji { font-size: 2rem; margin-bottom: .8rem; display: block; }
+  .site-card h3 { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.05rem; margin-bottom: .4rem; }
+  .site-card p { font-size: .82rem; color: rgba(255,255,255,.6); line-height: 1.5; }
+  .card-arrow {
+    display: inline-block; margin-top: .8rem;
+    color: var(--gold); font-size: .82rem; font-weight: 700;
+    opacity: 0; transform: translateX(-6px); transition: all .25s;
+  }
+  .site-card:hover .card-arrow { opacity: 1; transform: translateX(0); }
+
+  /* ─── LATEST ARTICLES ─── */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+
+  .article-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    transition: transform .25s, box-shadow .25s;
+    display: flex; flex-direction: column;
+  }
+  .article-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+
+  .article-card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+  .article-date {
+    font-size: .75rem; color: var(--sage); text-transform: uppercase;
+    letter-spacing: .08em; font-weight: 700; margin-bottom: .6rem;
+    display: flex; align-items: center; gap: .4rem;
+  }
+  .article-date::before { content: '🕊'; font-size: .8rem; }
+  .article-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; color: var(--forest);
+    line-height: 1.35; margin-bottom: .7rem;
+  }
+  .article-card h3 a { text-decoration: none; color: inherit; }
+  .article-card h3 a:hover { color: var(--gold); }
+  .article-excerpt { font-size: .88rem; color: var(--muted); line-height: 1.6; flex: 1; }
+
+  .read-more {
+    display: inline-flex; align-items: center; gap: .4rem;
+    margin-top: 1rem; color: var(--forest); font-size: .85rem;
+    font-weight: 700; text-decoration: none; transition: gap .2s;
+  }
+  .read-more:hover { gap: .7rem; color: var(--gold); }
+
+  /* ─── JOIN CTA ─── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--forest) 0%, #1a3028 100%);
+    padding: clamp(3rem, 7vw, 6rem) var(--gap);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '🕊';
+    position: absolute; font-size: 12rem; opacity: .04;
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+  .cta-section .section-title { color: #fff; }
+  .cta-section .section-lead { color: rgba(255,255,255,.72); margin: 0 auto 2.5rem; text-align: center; }
+  .cta-section .section-label { justify-content: center; color: var(--gold); }
+  .cta-section .section-label::before,
+  .cta-section .section-label::after { background: rgba(255,255,255,.2); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,.6);
+    padding: 2.5rem var(--gap);
+  }
+  .footer-inner {
+    max-width: 1160px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1.5rem; flex-wrap: wrap;
+  }
+  .footer-brand { display: flex; align-items: center; gap: .8rem; }
+  .footer-brand strong { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.1rem; }
+  .footer-center { font-size: .8rem; text-align: center; }
+  .footer-fb a {
+    display: flex; align-items: center; gap: .5rem;
+    color: var(--sky); text-decoration: none; font-size: .85rem;
+  }
+  .footer-fb a:hover { color: #fff; }
+  .footer-fb svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .hero-content { animation: float 6s ease-in-out infinite; }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .topbar { font-size: .72rem; }
+    .nav-toggle { display: block; margin-left: auto; }
+    nav { position: fixed; inset: 0 0 0 auto; width: 280px; max-width: 100vw;
+      background: var(--white); padding: 2rem 1.5rem;
+      transform: translateX(100%); transition: transform .35s cubic-bezier(.4,0,.2,1);
+      z-index: 200; box-shadow: -4px 0 30px rgba(0,0,0,.15);
+    }
+    nav.open { transform: translateX(0); }
+    .nav-list { flex-direction: column; gap: .3rem; align-items: stretch; }
+    .nav-list a { font-size: 1rem; padding: .7rem 1rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img-badge { right: 0; }
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .logo-text strong { font-size: 1.1rem; }
+  }
+
+  @media (max-width: 480px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<!-- ─── TOPBAR ─── -->
+<div class="topbar">
+  <span>🕊 Association colombophile de Rouen & sa région</span>
+  <div class="topbar-right">
+    <a href="https://www.facebook.com/EAUCR/" class="fb-link" target="_blank" rel="noopener" aria-label="Facebook EAUCR">
+      <svg viewBox="0 0 512 512"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></svg>
+      Facebook
+    </a>
+    <a href="https://eaucr.fr/connexion/">Se connecter</a>
+  </div>
+</div>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <div class="header-inner">
+    <a href="https://eaucr.fr/" class="logo-wrap" style="text-decoration:none">
+      <img src="https://eaucr.fr/wp-content/uploads/2026/02/cropped-ChatGPT_Image_31_janv._2026__17_47_43-removebg-preview-1-100x100.png" alt="Logo EAUCR">
+      <div class="logo-text">
+        <strong>E.A.U.C.R</strong>
+        <span>Colombophilie · Rouen</span>
+      </div>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+
+    <nav id="mainNav" aria-label="Navigation principale">
+      <ul class="nav-list">
+        <li><a href="https://eaucr.fr/" aria-current="page">Accueil</a></li>
+        <li><a href="https://eaucr.fr/articles/">Articles</a></li>
+        <li><a href="https://eaucr.fr/concours/">Concours</a></li>
+        <li><a href="https://eaucr.fr/encheres/">Enchères</a></li>
+        <li><a href="https://eaucr.fr/partenaires/">Partenaires</a></li>
+        <li><a href="https://eaucr.fr/faq/">FAQ</a></li>
+        <li class="nav-cta"><a href="https://eaucr.fr/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ─── HERO ─── -->
+<section class="hero" aria-label="Présentation">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Rouen · Normandie · Depuis des décennies</div>
+    <h1>La passion du<br><em>pigeon voyageur</em>,<br>ensemble.</h1>
+    <p>L'EAUCR rassemble les colombophiles de Rouen et de sa région autour de la convivialité, de l'entraide et de l'amour du pigeon voyageur.</p>
+    <div class="hero-actions">
+      <a href="https://eaucr.fr/contact/" class="btn btn-primary">Rejoindre l'association</a>
+      <a href="https://eaucr.fr/concours/" class="btn btn-outline">Voir les concours</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section class="section" id="main">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-in">
+        <img src="https://eaucr.fr/wp-content/uploads/2026/02/birds-7921816_1920-1024x768.jpg"
+             alt="Pigeons voyageurs en vol" loading="lazy">
+        <div class="about-img-badge">
+          <strong>🕊</strong>
+          <span>Passion & tradition</span>
+        </div>
+      </div>
+
+      <div class="fade-in" style="transition-delay:.15s">
+        <p class="section-label">Qui sommes-nous ?</p>
+        <h2 class="section-title">Une association<br><em>au cœur de Rouen</em></h2>
+        <p class="section-lead">L'Entente Amicale – Union Colombophile Rouennaise est dédiée à la pratique et au développement de la colombophilie depuis de nombreuses années.</p>
+
+        <div class="about-features">
+          <div class="feature-item">
+            <span class="feature-icon">🏆</span>
+            <div class="feature-text">
+              <strong>Concours réguliers</strong>
+              <p>Organisation de compétitions, calendriers détaillés et classements en temps réel.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🤝</span>
+            <div class="feature-text">
+              <strong>Communauté active</strong>
+              <p>Débutants comme confirmés — un esprit associatif fort et bienveillant.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">📚</span>
+            <div class="feature-text">
+              <strong>Conseils & ressources</strong>
+              <p>Articles, FAQ, conseils techniques pour vous accompagner dans votre passion.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHAT'S ON SITE ─── -->
+<section class="section sections-bg">
+  <div class="container">
+    <p class="section-label" style="justify-content:center">Ce que vous trouverez ici</p>
+    <h2 class="section-title" style="text-align:center;color:#fff;margin:0 auto 0">Tout pour les passionnés</h2>
+    <div class="cards-grid">
+      <a href="https://eaucr.fr/concours/" class="card-link" aria-label="Concours">
+        <div class="site-card fade-in">
+          <span class="card-emoji">🏁</span>
+          <h3>Concours</h3>
+          <p>Calendriers, résultats et classements de toutes nos compétitions.</p>
+          <span class="card-arrow">Découvrir →</span>
+        </div>
+      </a>
+      <a href="https://eaucr.fr/articles/" class="card-link">
+        <div class="site-card fade-in" style="transition-delay:.05s">
+          <span class="card-emoji">📰</span>
+          <h3>Articles</h3>
+          <p>Actualités, conseils d'élevage et informations utiles.</p>
+          <span class="card-arrow">Lire →</span>
+        </div>
+      </a>
+      <a href="https://eaucr.fr/faq/" class="card-link">
+        <div class="site-card fade-in" style="transition-delay:.1s">
+          <span class="card-emoji">❓</span>
+          <h3>FAQ</h3>
+          <p>Réponses aux questions les plus fréquentes sur la colombophilie.</p>
+          <span class="card-arrow">Consulter →</span>
+        </div>
+      </a>
+      <a href="https://eaucr.fr/partenaires/" class="card-link">
+        <div class="site-card fade-in" style="transition-delay:.15s">
+          <span class="card-emoji">🤝</span>
+          <h3>Partenaires</h3>
+          <p>Les acteurs et soutiens de l'EAUCR dans notre région.</p>
+          <span class="card-arrow">Voir →</span>
+        </div>
+      </a>
+      <a href="https://eaucr.fr/encheres/" class="card-link">
+        <div class="site-card fade-in" style="transition-delay:.2s">
+          <span class="card-emoji">🔨</span>
+          <h3>Enchères</h3>
+          <p>Ventes et opportunités entre passionnés de colombophilie.</p>
+          <span class="card-arrow">Explorer →</span>
+        </div>
+      </a>
+      <a href="https://eaucr.fr/contact/" class="card-link">
+        <div class="site-card fade-in" style="transition-delay:.25s">
+          <span class="card-emoji">✉️</span>
+          <h3>Contact</h3>
+          <p>Une question ? Adhésion ? Contactez-nous directement.</p>
+          <span class="card-arrow">Écrire →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LATEST ARTICLES ─── -->
+<section class="section" style="background:var(--parchment)">
+  <div class="container">
+    <p class="section-label" style="justify-content:center">Restez informés</p>
+    <h2 class="section-title" style="text-align:center">Nos derniers articles</h2>
+    <div class="articles-grid">
+
+      <article class="article-card fade-in">
+        <div class="article-card-body">
+          <time class="article-date" datetime="2026-02-02">02 fév. 2026</time>
+          <h3><a href="https://eaucr.fr/deces-de-la-compagne-de-daniel-mercier/">Décès de la compagne de Daniel MERCIER</a></h3>
+          <p class="article-excerpt">L'ensemble du bureau tient à apporter tout son soutien à Daniel Mercier ainsi qu'à toute la famille pour le décès de son amie Christine…</p>
+          <a href="https://eaucr.fr/deces-de-la-compagne-de-daniel-mercier/" class="read-more">Lire la suite <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="article-card fade-in" style="transition-delay:.07s">
+        <div class="article-card-body">
+          <time class="article-date" datetime="2026-02-02">02 fév. 2026</time>
+          <h3><a href="https://eaucr.fr/ag-de-leaucr-du-31-01-26-annulation-du-repas-%f0%9f%98%a2/">AG de l'EAUCR du 31/01/26 – Annulation du repas 😢</a></h3>
+          <p class="article-excerpt">En raison du manque de participants au repas de l'AG du 31/01/2026, le bureau a décidé d'annuler ce repas. La vente aura lieu à l'issue de l'AG…</p>
+          <a href="https://eaucr.fr/ag-de-leaucr-du-31-01-26-annulation-du-repas-%f0%9f%98%a2/" class="read-more">Lire la suite <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="article-card fade-in" style="transition-delay:.14s">
+        <div class="article-card-body">
+          <time class="article-date" datetime="2026-02-02">02 fév. 2026</time>
+          <h3><a href="https://eaucr.fr/vente-du-31-01-2026-a-malaunay/">Vente du 31/01/2026 à Malaunay</a></h3>
+          <p class="article-excerpt">Voici la liste des généreux donateurs pour notre vente du 31/01/2026. Pascal DUDOUIT, notre champion toutes catégories mâle 2024, Nicolas SAMMARTANO…</p>
+          <a href="https://eaucr.fr/vente-du-31-01-2026-a-malaunay/" class="read-more">Lire la suite <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="article-card fade-in" style="transition-delay:.07s">
+        <div class="article-card-body">
+          <time class="article-date" datetime="2026-02-02">02 fév. 2026</time>
+          <h3><a href="https://eaucr.fr/ag-de-leaucr-du-31-01-26/">AG de l'EAUCR du 31/01/26</a></h3>
+          <p class="article-excerpt">Rappel : notre assemblée générale aura lieu le 31/01/2026 à 10h00 au centre Boris Vian sur la commune de Malaunay…</p>
+          <a href="https://eaucr.fr/ag-de-leaucr-du-31-01-26/" class="read-more">Lire la suite <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="article-card fade-in" style="transition-delay:.14s">
+        <div class="article-card-body">
+          <time class="article-date" datetime="2026-02-02">02 fév. 2026</time>
+          <h3><a href="https://eaucr.fr/voeux-2026/">VŒUX 2026</a></h3>
+          <p class="article-excerpt">Tout le bureau de l'EAUCR vous présente ses meilleurs vœux en ce début d'année 2026. Bonheur, santé, et des pigeons beaux et rapides ! 😀</p>
+          <a href="https://eaucr.fr/voeux-2026/" class="read-more">Lire la suite <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="article-card fade-in" style="transition-delay:.21s">
+        <div class="article-card-body">
+          <time class="article-date" datetime="2026-02-02">02 fév. 2026</time>
+          <h3><a href="https://eaucr.fr/assemblee-generale/">Assemblée générale</a></h3>
+          <p class="article-excerpt">Le 18 octobre 2025, l'ENTENTE AMICALE UNION ROUENNAISE organise son assemblée générale salle Boris Vian à MALAUNAY à 14h30…</p>
+          <a href="https://eaucr.fr/assemblee-generale/" class="read-more">Lire la suite <span>→</span></a>
+        </div>
+      </article>
+
+    </div>
+
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="https://eaucr.fr/articles/" class="btn btn-primary">Tous les articles</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── JOIN CTA ─── -->
+<section class="cta-section">
+  <div class="container" style="position:relative;z-index:2">
+    <p class="section-label">Devenez membre</p>
+    <h2 class="section-title">Rejoignez la communauté</h2>
+    <p class="section-lead">Colombophile expérimenté ou simplement curieux ? L'EAUCR vous ouvre ses portes. Partagez votre passion et participez à la vie colombophile locale.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="https://eaucr.fr/contact/" class="btn btn-primary">Nous contacter</a>
+      <a href="https://eaucr.fr/faq/" class="btn btn-outline">Consulter la FAQ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="https://eaucr.fr/wp-content/uploads/2026/02/cropped-ChatGPT_Image_31_janv._2026__17_47_43-removebg-preview-1-100x100.png"
+           alt="Logo EAUCR" width="38" height="38" style="border-radius:50%;opacity:.85">
+      <strong>E.A.U.C.R</strong>
+    </div>
+    <p class="footer-center">Copyright © 2026 E.A.U.C.R &nbsp;|&nbsp; Réalisé par Tom David</p>
+    <div class="footer-fb">
+      <a href="https://www.facebook.com/EAUCR/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 512 512"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></svg>
+        Suivre sur Facebook
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  const toggle = document.getElementById('navToggle');
+  const nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
